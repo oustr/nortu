@@ -1,4 +1,4 @@
-import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as Z,R as Q,a as nn}from"./GrammarRender-CkprMyj7.js";import{s as tn}from"./Popover-K7Ij-dgU.js";const R=64,F=40,en=18,on=26,sn=(n,e)=>n.length>=e.length&&e.every((t,o)=>n[o]===t),an=(n,e,t=en,o=on)=>{const s=[],a=new Map,y=(x,l,v)=>{const g=l.join("."),w=e[g]??{w:R,h:F};a.set(g,w.w),s[v]=Math.max(s[v]??0,w.h),x.subNodes.forEach((j,h)=>y(j,[...l,h],v+1))};y(n,[],0);const m=[];let c=0;for(let x=0;x<s.length;x+=1)m[x]=c,c+=s[x]+o;const d=[],i=new Map;let b=0;const f=(x,l,v)=>{var O;const g=l.join("."),w=a.get(g)??R,j=((O=e[g])==null?void 0:O.h)??F,h=x.subNodes.map(($,Y)=>f($,[...l,Y],v+1)),U=h.length===0?(()=>{const $=b;return b+=w+t,$})():(h[0].x+h[0].width/2+h[h.length-1].x+h[h.length-1].width/2)/2-w/2,M={path:l,node:x,x:U,y:m[v],width:w,height:j};return d.push(M),i.set(g,M),M};f(n,[],0);const z=new Map;for(const x of d){const l=z.get(x.path.length);l===void 0?z.set(x.path.length,[x]):l.push(x)}for(const x of[...z.keys()].sort((l,v)=>l-v)){const l=z.get(x);l.sort((v,g)=>v.x-g.x);for(let v=1;v<l.length;v+=1){const g=l[v-1],w=l[v],j=g.x+g.width+t-w.x;if(!(j<=0))for(const h of d)sn(h.path,w.path)&&(h.x+=j)}}let p=0,A=0;for(const x of d)p=Math.min(p,x.x),A=Math.max(A,x.x+x.width);const k=p<0?-p:0;if(k>0)for(const x of d)x.x+=k;const S=[];for(const x of d){const l=x.x+x.width/2,v=x.y+x.height;x.node.subNodes.forEach((g,w)=>{const j=[...x.path,w].join("."),h=i.get(j);h!==void 0&&S.push({key:`${x.path.join(".")}>${j}`,d:`M ${l} ${v} V ${v+o/2} H ${h.x+h.width/2} V ${h.y}`})})}return{rows:d,edges:S,width:A+k,height:c-o}},dn=(n,e)=>{const t=Object.keys(e);return t.length!==Object.keys(n).length?!1:t.every(o=>{const s=n[o],a=e[o];return s!==void 0&&Math.abs(s.w-a.w)<.05&&Math.abs(s.h-a.h)<.05})},W=16,X=14,yn=20,xn=30,cn=({node:n})=>{const e=E.useRef(null),[t,o]=E.useState({}),s=E.useMemo(()=>an(n,t,yn,xn),[n,t]);return E.useLayoutEffect(()=>{const a=e.current;if(a===null)return;const y=()=>{const c={};a.querySelectorAll("[data-synta-key]").forEach(d=>{c[d.dataset.syntaKey??""]={w:d.offsetWidth,h:d.offsetHeight}}),o(d=>dn(d,c)?d:c)};y();const m=new ResizeObserver(y);return a.querySelectorAll("[data-synta-key]").forEach(c=>m.observe(c)),()=>m.disconnect()},[n]),u.jsx(q,{role:"group","aria-label":"语法结构图",className:_.graph,options:{overflow:{y:"hidden"}},children:u.jsx("div",{className:_.graphPad,style:{width:s.width+W*2,height:s.height+X*2},children:u.jsxs("div",{ref:e,className:_.graphPlane,style:{left:W,top:X,width:s.width,height:s.height},children:[u.jsx("svg",{className:_.graphEdges,viewBox:`0 0 ${s.width} ${s.height}`,preserveAspectRatio:"none","aria-hidden":"true",children:s.edges.map(a=>u.jsx("path",{d:a.d,fill:"none",className:_.graphEdge},a.key))}),s.rows.map(a=>u.jsxs("div",{"data-synta-key":a.path.join("."),"data-core":a.node.isCore===!0?"true":void 0,className:_.syntaNode,style:{left:a.x,top:a.y},children:[a.node.isCore===!0&&u.jsx("span",{className:_.syntaCoreTag,children:"核心节点"}),a.node.nodeType!==void 0&&u.jsx("span",{className:_.syntaType,children:tn(a.node.nodeType)}),u.jsx("span",{className:_.syntaText,children:u.jsx(J,{node:a.node})}),a.node.meaning!==void 0&&u.jsx("span",{className:_.syntaMeaning,children:a.node.meaning})]},a.path.join(".")||"root"))]})})})},tt=({doc:n,mobile:e=!1})=>u.jsx(Z.Provider,{value:e,children:u.jsx("article",{className:`${_.article} ${e?_.mobile:""}`.trim(),children:u.jsx("div",{className:_.doc,children:n.blocks.map((t,o)=>u.jsx("div",{className:_.block,children:t.type==="nortu"?u.jsx(Q,{tokens:t.data.tokens}):t.type==="syntanode"?u.jsx(cn,{node:t.data.node}):u.jsx(nn,{segments:t.data.segments})},o))})})}),rn=`#text ◣3138,4069,4288,-112,675◥（◣4069◥即◣3320◥的缩写），相当于◣4288,-112,675,1314,3138◥
+import{r as T,j as u,S as J}from"./index-DSTqOSYZ.js";import{s as _,S as Z,G as Q,R as nn,a as tn}from"./GrammarRender-Br4Kb8fN.js";import{s as en}from"./Popover-m9CPKDVc.js";const R=64,F=40,on=18,sn=26,an=(n,t)=>n.length>=t.length&&t.every((e,o)=>n[o]===e),dn=(n,t,e=on,o=sn)=>{const s=[],a=new Map,y=(x,l,v)=>{const g=l.join("."),w=t[g]??{w:R,h:F};a.set(g,w.w),s[v]=Math.max(s[v]??0,w.h),x.subNodes.forEach((j,h)=>y(j,[...l,h],v+1))};y(n,[],0);const m=[];let c=0;for(let x=0;x<s.length;x+=1)m[x]=c,c+=s[x]+o;const d=[],i=new Map;let b=0;const f=(x,l,v)=>{var O;const g=l.join("."),w=a.get(g)??R,j=((O=t[g])==null?void 0:O.h)??F,h=x.subNodes.map(($,q)=>f($,[...l,q],v+1)),Y=h.length===0?(()=>{const $=b;return b+=w+e,$})():(h[0].x+h[0].width/2+h[h.length-1].x+h[h.length-1].width/2)/2-w/2,M={path:l,node:x,x:Y,y:m[v],width:w,height:j};return d.push(M),i.set(g,M),M};f(n,[],0);const z=new Map;for(const x of d){const l=z.get(x.path.length);l===void 0?z.set(x.path.length,[x]):l.push(x)}for(const x of[...z.keys()].sort((l,v)=>l-v)){const l=z.get(x);l.sort((v,g)=>v.x-g.x);for(let v=1;v<l.length;v+=1){const g=l[v-1],w=l[v],j=g.x+g.width+e-w.x;if(!(j<=0))for(const h of d)an(h.path,w.path)&&(h.x+=j)}}let p=0,A=0;for(const x of d)p=Math.min(p,x.x),A=Math.max(A,x.x+x.width);const k=p<0?-p:0;if(k>0)for(const x of d)x.x+=k;const S=[];for(const x of d){const l=x.x+x.width/2,v=x.y+x.height;x.node.subNodes.forEach((g,w)=>{const j=[...x.path,w].join("."),h=i.get(j);h!==void 0&&S.push({key:`${x.path.join(".")}>${j}`,d:`M ${l} ${v} V ${v+o/2} H ${h.x+h.width/2} V ${h.y}`})})}return{rows:d,edges:S,width:A+k,height:c-o}},yn=(n,t)=>{const e=Object.keys(t);return e.length!==Object.keys(n).length?!1:e.every(o=>{const s=n[o],a=t[o];return s!==void 0&&Math.abs(s.w-a.w)<.05&&Math.abs(s.h-a.h)<.05})},W=16,X=14,xn=20,cn=30,rn=({node:n})=>{const t=T.useRef(null),[e,o]=T.useState({}),s=T.useMemo(()=>dn(n,e,xn,cn),[n,e]);return T.useLayoutEffect(()=>{const a=t.current;if(a===null)return;const y=()=>{const c={};a.querySelectorAll("[data-synta-key]").forEach(d=>{c[d.dataset.syntaKey??""]={w:d.offsetWidth,h:d.offsetHeight}}),o(d=>yn(d,c)?d:c)};y();const m=new ResizeObserver(y);return a.querySelectorAll("[data-synta-key]").forEach(c=>m.observe(c)),()=>m.disconnect()},[n]),u.jsx(J,{role:"group","aria-label":"语法结构图",className:_.graph,options:{overflow:{y:"hidden"}},children:u.jsx("div",{className:_.graphPad,style:{width:s.width+W*2,height:s.height+X*2},children:u.jsxs("div",{ref:t,className:_.graphPlane,style:{left:W,top:X,width:s.width,height:s.height},children:[u.jsx("svg",{className:_.graphEdges,viewBox:`0 0 ${s.width} ${s.height}`,preserveAspectRatio:"none","aria-hidden":"true",children:s.edges.map(a=>u.jsx("path",{d:a.d,fill:"none",className:_.graphEdge},a.key))}),s.rows.map(a=>u.jsxs("div",{"data-synta-key":a.path.join("."),"data-core":a.node.isCore===!0?"true":void 0,className:_.syntaNode,style:{left:a.x,top:a.y},children:[a.node.isCore===!0&&u.jsx("span",{className:_.syntaCoreTag,children:"核心节点"}),a.node.nodeType!==void 0&&u.jsx("span",{className:_.syntaType,children:en(a.node.nodeType)}),u.jsx("span",{className:_.syntaText,children:u.jsx(Z,{node:a.node})}),a.node.meaning!==void 0&&u.jsx("span",{className:_.syntaMeaning,children:a.node.meaning})]},a.path.join(".")||"root"))]})})})},et=({doc:n,mobile:t=!1})=>u.jsx(Q.Provider,{value:t,children:u.jsx("article",{className:`${_.article} ${t?_.mobile:""}`.trim(),children:u.jsx("div",{className:_.doc,children:n.blocks.map((e,o)=>u.jsx("div",{className:_.block,children:e.type==="nortu"?u.jsx(nn,{tokens:e.data.tokens}):e.type==="syntanode"?u.jsx(rn,{node:e.data.node}):u.jsx(tn,{segments:e.data.segments})},o))})})}),vn=`#text ◣3138,4069,4288,-112,675◥（◣4069◥即◣3320◥的缩写），相当于◣4288,-112,675,1314,3138◥
 #syntanode [v][这个问题很奇怪]
 #syntanode.0 [o] ◣4369◥
 #syntanode.1 [c] ◣4069◥
@@ -20,7 +20,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.2 [n]
 #syntanode.2.0 [c] ◣933◥
 #syntanode.2.1 [v] ◣2212,1314,1668,4636◥
-#text 相当于◣2212,1314,1668,4636,3014,1314,4912,3734◥`,vn=`#text 从句整体放在后面，则在开头带一个◣1930◥（缩写◣933◥）：
+#text 相当于◣2212,1314,1668,4636,3014,1314,4912,3734◥`,ln=`#text 从句整体放在后面，则在开头带一个◣1930◥（缩写◣933◥）：
 #syntanode [v][我知道你知道]
 #syntanode.0 [n] ◣4986◥
 #syntanode.1 [c] ◣1314◥
@@ -124,7 +124,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.1 [c] ◣4513◥
 #syntanode.2 [n]
 #syntanode.2.0 [c] ◣933◥
-#syntanode.2.1 [v] ◣2127,2109,1770◥`,ln=`#text ◣2157◥本质是“非句子的◣4513◥”
+#syntanode.2.1 [v] ◣2127,2109,1770◥`,un=`#text ◣2157◥本质是“非句子的◣4513◥”
 #text ◣4513◥是用于句子的，比如◣4986,1314,726◥
 #text 但是，如果要表达“Xxx是我喜欢的游戏”则需要这样表达：
 #syntanode [v][Xxx是我喜欢的游戏]
@@ -162,7 +162,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.1 [c] ◣4069◥
 #syntanode.2 [n] ◣"Xxx"◥
 #text 当然，语法上成立，不等于用起来顺口，一般就用最直白、最不绕弯子的就可以了：
-#text ◣4986,1314,"Xxx",726◥`,un=`#text ◣1568◥用于指代前面出现过的某个很小一部分的◣4288◥（不会是指代整个句子，因为整个句子那么多的话直接用◣3014◥），有些类似英语的which
+#text ◣4986,1314,"Xxx",726◥`,gn=`#text ◣1568◥用于指代前面出现过的某个很小一部分的◣4288◥（不会是指代整个句子，因为整个句子那么多的话直接用◣3014◥），有些类似英语的which
 #text 
 #text 例1：
 #text ◣4986,1314,4528,869,3550,-101,1568,1314,4912,3734◥：我知道那个原因，很令人震惊
@@ -186,7 +186,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text 
 #text 例5：
 #text ◣2127,5079,553,1205,4527,5053,1528,-101,3655,1314,1568,3555,2735,378,2124◥：如何用更少的燃料跑得更远，这是我们在深入研究的问题
-#text 这里◣1568,3555◥指代◣2127,5079,553,1205,4527,5053,1528◥`,gn=`#text ◣-117,675,-118◥
+#text 这里◣1568,3555◥指代◣2127,5079,553,1205,4527,5053,1528◥`,hn=`#text ◣-117,675,-118◥
 #text 什么也不加，就是所谓“一般现在时”
 #syntanode [v][我知道那个]
 #syntanode.0 [n] ◣4986◥
@@ -301,7 +301,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.1 [c] ◣1314◥
 #syntanode.2 [o]
 #syntanode.2.0 [o*] ◣2276◥
-#syntanode.2.1 [u] ◣140◥`,hn=`#text 英语中“when”、“while”、“as”（“当什么时候”）对应到自由语：
+#syntanode.2.1 [u] ◣140◥`,mn=`#text 英语中“when”、“while”、“as”（“当什么时候”）对应到自由语：
 #text ◣4986,1314,1928,1452,1100,-101,1567,2485◥：我睡觉的时候，雨开始下了
 #text ◣1567,2485,1452,4986,1314,1928◥：我睡觉的时候，雨开始下了
 #text ◣4986,1314,491,1452,1100,3163,1314,194◥：当我意识到的时候一切都晚了
@@ -337,7 +337,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text 
 #text 英语中“by the time”（“到什么的时候”）对应到自由语：
 #text ◣3655,1314,3354,1452,1100,4528,1161,1314,5103,4636◥：我们到的时候列车已经走了
-#text ◣4633,1314,4917,4636,1452,1100,5277,1314,2864,4636,4686◥：等会你回来的时候，聚餐应该已经结束了`,mn=`#text 自由语是主宾谓（SOV）的结构
+#text ◣4633,1314,4917,4636,1452,1100,5277,1314,2864,4636,4686◥：等会你回来的时候，聚餐应该已经结束了`,_n=`#text 自由语是主宾谓（SOV）的结构
 #syntanode [v][我喜欢西瓜]
 #syntanode.0 [n] ◣4986◥
 #syntanode.1 [c] ◣1314◥
@@ -390,7 +390,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text ◣726,1319◥：被喜欢方
 #text ◣726,2017◥：喜欢者
 #text ◣726,3951◥：被喜欢者
-#text 其中，◣2120◥和◣1319◥是一切情况通用的，而◣2017◥和◣3951◥是属于◣1◥范畴的。`,_n=`#text 人称词一共八个：
+#text 其中，◣2120◥和◣1319◥是一切情况通用的，而◣2017◥和◣3951◥是属于◣1◥范畴的。`,fn=`#text 人称词一共八个：
 #text ◣4986◥我、◣4633◥你、◣2212◥TA、◣5260◥它；复数分别是◣3655◥我们、◣163◥你们、◣1927◥TA们、◣3448◥它们。
 #text 自由语原则上不分性别；人称词也没有主格、宾格之分，同一个词放主语还是放宾语都是它，区别只靠后面的◣4513◥。
 #text 自由语中有一个概念是◣1◥，大致相当于“人”，指具备人格的、包括人在内的高级智慧生命——除了人，还包括各种虚构设定里的外星人、兽人、智械等。◣4986◥、◣4633◥、◣2212◥指的就是◣1◥（还算不上◣1◥、但你愿意大致当成◣1◥的，比如宠物，也算）；◣5260◥则是剩下的一切：够不上“TA”却又得用第三人称说到的东西，既包括具体的生命、事物，也包括抽象的概念，大致相当于英语的it。
@@ -425,7 +425,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.1.0 [n] ◣5084◥
 #syntanode.1.1 [n*]
 #syntanode.1.1.0 [n] ◣2◥
-#syntanode.1.1.1 [n*] ◣3246◥`,fn=`#text 以“◣"r"◥”结尾的◣675◥可以加◣5191◥变成“使……”，比如：
+#syntanode.1.1.1 [n*] ◣3246◥`,pn=`#text 以“◣"r"◥”结尾的◣675◥可以加◣5191◥变成“使……”，比如：
 #syntanode [v][一个害怕的怪物(怪物自己害怕)]
 #syntanode.0 [v] ◣3062◥
 #syntanode.1 [n*]
@@ -524,7 +524,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.0 [v]
 #syntanode.0.0 [n] ◣1424◥
 #syntanode.0.1 [v*] ◣3293◥
-#syntanode.1 [n*] ◣308◥`,pn=`#text 英语中地点状语从句对应到自由语：
+#syntanode.1 [n*] ◣308◥`,wn=`#text 英语中地点状语从句对应到自由语：
 #text ◣3018,1504,3918,1528,1391◥：应该去有幸福的地方
 #text ◣4633,1314,3517,3918,1528,358,4986,1314,1568,3918,1528◥：你去哪我就去哪
 #text ◣4633,3771,1528,4636,5015,3918,1314,3866,3300,1323,140◥：你去过的每个地方，都将变成珍贵的回忆
@@ -571,7 +571,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text ◣4633,1314,1962,3652,3012,-103◥：你聪明得像AI一样！
 #text ◣759,3747,4639,4127,3652,3379◥：这部电影不像上次那部好看
 #text ◣4457,2104,358,4457,5213◥：买得越多亏得越多
-#text （比、更、倍数等见《自由语语法 — 更 最 倍》）`,wn=`#text 自由语中，◣4778◥（这里指的是◣188◥的，下同）通常放在◣3138◥或◣675◥后面，比如：
+#text （比、更、倍数等见《自由语语法 — 更 最 倍》）`,bn=`#text 自由语中，◣4778◥（这里指的是◣188◥的，下同）通常放在◣3138◥或◣675◥后面，比如：
 #text ◣726,1733◥：很喜欢
 #text ◣580,1448◥：太大
 #text 
@@ -601,7 +601,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text ◣4986,1314,5260,4670,3550◥：甚至连那个我也知道（“甚至”形容的是◣5260◥）
 #text ◣4986,1314,5260,3550,4670◥：对于那个，我甚至还知道（“甚至”形容的是◣3550◥）
 #text 
-#text 注意，◣2416◥不属于上面这一类，“几乎所有人”应该表述为◣1209,3163,1◥`,bn=`#text 自由语的◣4288◥有复数形式，如果是非◣"s"◥结尾则加◣662◥，如果是◣"s"◥结尾则加◣1181◥，比如：
+#text 注意，◣2416◥不属于上面这一类，“几乎所有人”应该表述为◣1209,3163,1◥`,jn=`#text 自由语的◣4288◥有复数形式，如果是非◣"s"◥结尾则加◣662◥，如果是◣"s"◥结尾则加◣1181◥，比如：
 #text ◣3246,662◥、◣3901,662◥、◣1469,1181◥
 #text 
 #text 相比英语，自由语中使用复数的频率更低，不需要英语那样通过“加复数或者the”来符合某种“规范”，比如：
@@ -615,7 +615,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text ◣2391,1314,454◥或者◣2917,1314,454,662◥：这些是硬币
 #text ◣2288,1314,2917,662◥或者◣2288,662,1314,2917◥：这些是什么
 #text ◣2873,32◥：一些视频
-#text ◣3126,1481◥：两只青蛙`,jn=`#text ◣4288◥的否定可以加◣2021◥、◣2592◥，比如：
+#text ◣3126,1481◥：两只青蛙`,Nn=`#text ◣4288◥的否定可以加◣2021◥、◣2592◥，比如：
 #text ◣3323,2021◥：没有路
 #text ◣1092,2021◥：没有答案
 #text ◣3381◥：非科学
@@ -632,7 +632,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text 而由于◣4639◥=◣4513,1654◥，也可以这样说：
 #text ◣4986,4639,5260,3550◥：我不知道
 #text ◣4639◥前面不是必须要表明主语，因此这样说也是可以的：
-#text ◣4639,5260,3550◥：不知道那个`,Nn=`#text 直接单独说数字（点击或者鼠标移上去看到的读音就是这个数字的读音）：
+#text ◣4639,5260,3550◥：不知道那个`,zn=`#text 直接单独说数字（点击或者鼠标移上去看到的读音就是这个数字的读音）：
 #text ◣1911◥、◣1082◥、◣3126◥、◣1159◥、◣2◥、◣1895◥、◣887◥、◣4254◥、◣1267◥、◣3260◥
 #text 注意，不像英语有“one、two……”或者汉语有“一、二……”等阿拉伯数字以外的专门的数词写法，自由语中诸如◣3126◥就是数词本身。
 #text 
@@ -678,7 +678,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text ◣1588,3126,958,3555◥，读音◣-111,"ang nı s te zo sa ge",-111◥，即◣1588◥+◣3126◥+◣958◥+◣2528◥
 #text 
 #text 而如果用数字作为某种“命名”/“称呼”时，则是用◣2491◥，比如：
-#text ◣"202",2491,2790◥，读音◣-111,"nı nu nı dze yu en",-111◥，即◣"202"◥+◣2491◥+◣2790◥`,zn=`#text ◣4288◥、◣675◥、◣3138◥、◣4778◥后面都可以加◣5053◥或◣1165◥
+#text ◣"202",2491,2790◥，读音◣-111,"nı nu nı dze yu en",-111◥，即◣"202"◥+◣2491◥+◣2790◥`,An=`#text ◣4288◥、◣675◥、◣3138◥、◣4778◥后面都可以加◣5053◥或◣1165◥
 #syntanode [v][更加自由语(方式)地思考]
 #syntanode.0 [u]
 #syntanode.0.0 [o*]
@@ -755,7 +755,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text 表达倍数：
 #text ◣759,443,1314,1336,1205,3126,105,580◥：这个土豆是其他土豆的两倍大
 #text ◣759,443,1314,1336,1205,3126,2167,580◥：这个土豆是其他土豆的两倍大
-#text ◣759,443,1314,1336,1205,3126,2167,557◥：这个土豆比其他土豆小一倍/是其他土豆的二分之一大`,An=`#text ◣337,4154,1957◥：飞向太空
+#text ◣759,443,1314,1336,1205,3126,2167,557◥：这个土豆比其他土豆小一倍/是其他土豆的二分之一大`,Sn=`#text ◣337,4154,1957◥：飞向太空
 #text ◣337,2195,1957◥：从太空飞来
 #text 而如果是从什么到什么，自由语有一个很方便的词◣4681◥
 #text ◣3574,2620,1910,1957◥：从地球飞向月球
@@ -763,7 +763,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text 有的◣675◥可能涉及◣66◥“直接宾语”、◣2832◥“间接宾语”的问题，这时可以用◣2832,4154,66,675◥，比如：
 #text ◣3550,1654,1,4154,-115,5260,-116,2050◥：告诉不知道的人
 #text 部分人称词和◣2147◥有现成的缩写：◣4236◥ = ◣4986,2147◥、◣3548◥ = ◣4633,2147◥、◣1167◥ = ◣2212,2147◥
-#text 具体使用比如：◣4236,2540◥给我、◣3548,2540◥给你、◣1167,2540◥给TA`,Sn=`#text 问“是否”（即一般疑问句），句首直接加◣4907◥，后面的内容就和正常的句子一样：
+#text 具体使用比如：◣4236,2540◥给我、◣3548,2540◥给你、◣1167,2540◥给TA`,kn=`#text 问“是否”（即一般疑问句），句首直接加◣4907◥，后面的内容就和正常的句子一样：
 #syntanode [c][你知道吗] ◣4907,4633,1314,3550,-104◥
 #syntanode.0 [u] ◣4907◥
 #syntanode.1 [v*]
@@ -949,7 +949,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.1.0 [u]
 #syntanode.1.0.0 [o] ◣5264◥
 #syntanode.1.0.1 [z] ◣1205◥
-#syntanode.1.1 [v*] ◣2627◥`,kn=`#text 人称词直接放在◣4288◥前面可以表示“的”（◣4986,1081◥，我的手机），属于人称词的特殊用法，可见《自由语语法 — 人称 这 那》
+#syntanode.1.1 [v*] ◣2627◥`,En=`#text 人称词直接放在◣4288◥前面可以表示“的”（◣4986,1081◥，我的手机），属于人称词的特殊用法，可见《自由语语法 — 人称 这 那》
 #text 下面三种则是更通用的
 #text 
 #text 第一种◣"xxx",4590◥：xxx这样的
@@ -1056,7 +1056,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text 
 #text 语境5
 #text ◣4907,4986,1314,3902,4775,-104◥：我能试试吗？
-#text ◣3173,-103,981,3878◥：不要！非常危险`,En=`#text 语块（◣2580◥）是一个理论上对所有语言都通用的概念。以下我们以中文和英语举例：
+#text ◣3173,-103,981,3878◥：不要！非常危险`,Pn=`#text 语块（◣2580◥）是一个理论上对所有语言都通用的概念。以下我们以中文和英语举例：
 #text 中文
 #syntanode []
 #syntanode.0 []
@@ -1169,7 +1169,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.0 [c] 嘿嘿
 #syntanode.1 [v] 没想到吧
 #text 比如这里的“嘿嘿”，对于语块类型几乎产生不了实质性的影响，也并不形容什么部分。
-#text 当然，◣5216◥是可以进一步细分出更多块的，但前面六种已经足够我们应对绝大多数情况的主要问题，因此这里就不再把类型弄复杂了。自由语词汇表中为了方便处理，甚至将◣1080◥和◣4734◥也放进了◣5216◥里，进而数据层面一共只有五种。`,Pn=`#text 注意，这里说的是一般性的规则，并不意味着可以到处直接套用
+#text 当然，◣5216◥是可以进一步细分出更多块的，但前面六种已经足够我们应对绝大多数情况的主要问题，因此这里就不再把类型弄复杂了。自由语词汇表中为了方便处理，甚至将◣1080◥和◣4734◥也放进了◣5216◥里，进而数据层面一共只有五种。`,Gn=`#text 注意，这里说的是一般性的规则，并不意味着可以到处直接套用
 #text 
 #syntanode [] ◣4288◥
 #syntanode.0 [] ◣4288◥
@@ -1277,7 +1277,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.1 [] ◣4778◥
 #syntanode [o][很简单]
 #syntanode.0 [o*] ◣3360◥
-#syntanode.1 [u] ◣1733◥`,Gn=`#text ◣4288◥变◣675◥：
+#syntanode.1 [u] ◣1733◥`,Mn=`#text ◣4288◥变◣675◥：
 #text ◣"xxx",138◥：做什么，比如◣4942,138◥、◣3175,138◥（注意，一般是有固定搭配的，不是随便都能加◣138◥的）
 #text ◣"xxx",1557◥：什么化，比如◣2291,1557◥、◣564,1557◥（注意，有一些加◣1557◥后是有特定意思的，比如◣527◥、◣1398◥、◣2462◥）
 #text 
@@ -1305,7 +1305,7 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #text 
 #text ◣3138◥变◣4778◥：
 #text ◣"xxx",1205◥：xxx地，比如◣4447,1205,3495◥
-#text 此外，◣3138◥有一个比较特殊的变◣4778◥的用法◣"xxx",4571◥，只用于一些固定搭配，比如◣640◥（尤其是）、◣718◥（怎么样）`,Mn=`#text 自由语里，按连接的对象有多大，连接词分三档。
+#text 此外，◣3138◥有一个比较特殊的变◣4778◥的用法◣"xxx",4571◥，只用于一些固定搭配，比如◣640◥（尤其是）、◣718◥（怎么样）`,$n=`#text 自由语里，按连接的对象有多大，连接词分三档。
 #text 连接两个◣188◥：◣3157◥（并且）、◣2696◥（或者）、◣4711◥（而，两者对立、相反）。
 #syntanode [n][我和TA]
 #syntanode.0 [n] ◣4986◥
@@ -1386,6 +1386,6 @@ import{r as E,j as u,S as q}from"./index-Lsm74WRp.js";import{s as _,S as J,G as 
 #syntanode.0.0 [n] ◣3246,662◥
 #syntanode.0.1 [v*] ◣4484◥
 #syntanode.1 [x] ◣358◥
-#syntanode.2 [v] ◣1777◥`,$n=new Set(["n","v","o","u","x","z","c"]),H=32;class r extends Error{constructor(e,t){super(t),this.line=e,this.name="GrammarFileError"}}const Cn=n=>typeof n=="number"?Number.isInteger(n):typeof n=="string",N=n=>({type:"plaintext",data:{value:n}}),On=n=>({type:"nortu",data:{tokens:n}}),L=n=>{const e=[];for(const t of n){if(t.type==="nortu"){e.push(t);continue}if(t.data.value==="")continue;const o=e[e.length-1];if((o==null?void 0:o.type)==="plaintext"){e[e.length-1]=N(o.data.value+t.data.value);continue}e.push(t)}return e},Rn=n=>{const e=L(n);return e.length===0?[N("")]:e},Fn=n=>n!==void 0&&n.trim()!==""?n:void 0,C=(n,e)=>{const t=Fn(e.meaning);return{...n===void 0?{}:{nodeType:n},...t===void 0?{}:{meaning:t},...e.isCore===!0?{isCore:!0}:{},...e.textSegments===void 0?{}:{textSegments:e.textSegments},subNodes:e.subNodes}},Wn=n=>n.isCore===!0?C(n.nodeType,{meaning:n.meaning,textSegments:n.textSegments,subNodes:n.subNodes}):n,Xn=n=>{if(n.length<2)return n.map(Wn);let e=!1;return n.map(t=>t.isCore!==!0?t:e?C(t.nodeType,{meaning:t.meaning,textSegments:t.textSegments,subNodes:t.subNodes}):(e=!0,t))},B=(n,e)=>{const t=Xn(n.subNodes.map(a=>B(a,!1))),o=n.textSegments;let s;if(o!==void 0&&o.length>0){const a=L(o);s=a.length===0?[N("")]:a}return C(n.nodeType,{meaning:n.meaning,isCore:e?void 0:n.isCore,textSegments:s===void 0&&t.length===0?[N("")]:s,subNodes:t})},Hn=n=>B(n,!0),D=(n,e)=>{let t;try{t=JSON.parse(`[${n}]`)}catch{throw new r(e,"◣…◥ 里的 tokens 不是合法的 JSON 数组元素写法")}if(!Array.isArray(t)||!t.every(Cn))throw new r(e,"◣…◥ 里的 tokens 只允许整数或字符串");return t},In=(n,e,t)=>{let o=!1,s=!1;for(let a=e;a<n.length;a+=1){const y=n[a];if(o){s?s=!1:y==="\\"?s=!0:y==='"'&&(o=!1);continue}if(y==='"'){o=!0;continue}if(y==="◥")return a;if(y==="◣")throw new r(t,"多余的 ◣：语块标记不能嵌套")}throw new r(t,"◣ 没有配对的 ◥")},V=(n,e)=>{const t=[];let o="",s=0;const a=()=>{o!==""&&(t.push(N(o)),o="")};for(;s<n.length;){const y=n[s];if(y==="◥")throw new r(e,"多余的 ◥：没有对应的 ◣");if(y!=="◣"){o+=y,s+=1;continue}a();const m=In(n,s+1,e),c=D(n.slice(s+1,m),e);t.push(On(c)),s=m+1}return a(),t},Ln=(n,e,t)=>{let o="",s=e;for(;s<n.length;){const a=n[s];if(a==="\\"){const y=n[s+1];if(y!=="\\"&&y!=="["&&y!=="]")throw new r(t,"释义里的反斜杠只能写成 \\\\、\\[ 或 \\]");o+=y,s+=2;continue}if(a==="[")throw new r(t,"释义里的 [ 要写成 \\[");if(a==="]")return{value:o,next:s+1};o+=a,s+=1}throw new r(t,"释义缺少结尾的 ]")},I=(n,e)=>{if(!n.startsWith("["))throw new r(e,"语法树节点必须以 [属性] 开头（没有类型就写 []）");const t=n.indexOf("]",1);if(t===-1)throw new r(e,"属性方括号缺少结尾的 ]");const o=n.slice(1,t);let s,a=!1;if(o!=="")if(o==="*")a=!0;else{const d=o.endsWith("*"),i=d?o.slice(0,-1):o;if(!$n.has(i))throw new r(e,`未知的语法树节点类型：${i}（可用 n/v/o/u/x/z/c）`);s=i,a=d}let y=t+1,m;if(n[y]==="["){const d=Ln(n,y+1,e);m=d.value,y=d.next}let c;if(y<n.length){if(n[y]!==" ")throw new r(e,"属性 / 释义方括号后面要么结束，要么空一格再写节点自身文本");const d=V(n.slice(y+1),e);c=d.length===0?[N("")]:d}return{...s===void 0?{}:{nodeType:s},...m===void 0?{}:{meaning:m},...a?{isCore:!0}:{},...c===void 0?{}:{textSegments:c},subNodes:[]}},Bn=n=>n==="#syntanode"||n.startsWith("#syntanode ")||n.startsWith("#syntanode."),Dn=n=>{const e=n.startsWith("\uFEFF")?n.slice(1):n;try{const t=e.replace(/\r\n?/g,`
-`);if(t==="")return{ok:!0,blocks:[{type:"text",data:{segments:[N("")]}}]};const o=t.split(`
-`);o[o.length-1]===""&&o.pop();const s=[];let a=null,y=new Map;for(let c=0;c<o.length;c+=1){const d=o[c],i=c+1;if(d==="")throw new r(i,'空行不是合法块（空文本块写成 "#text "）');if(d==="#text"||d.startsWith("#text ")){a=null,y=new Map;const b=d==="#text"?"":d.slice(6),f=V(b,i);s.push({type:"text",data:{segments:f.length===0?[N("")]:f}});continue}if(d==="#nortu"||d.startsWith("#nortu ")){if(a=null,y=new Map,!d.startsWith("#nortu "))throw new r(i,"语块块缺少 ◣…◥（写成 #nortu ◣tokens◥）");const b=d.slice(7);if(!b.startsWith("◣")||!b.endsWith("◥"))throw new r(i,"语块块必须整行写成 #nortu ◣tokens◥");const f=D(b.slice(1,-1),i);s.push({type:"nortu",data:{tokens:f}});continue}if(Bn(d)){if(d==="#syntanode"||d.startsWith("#syntanode ")){if(!d.startsWith("#syntanode "))throw new r(i,"语法树根节点缺少 [属性]（没有类型就写 #syntanode []）");const g=I(d.slice(11),i);if(g.isCore===!0)throw new r(i,"语法树根节点不能标 *");a=g,y=new Map([["",g]]),s.push({type:"syntanode",data:{node:g}});continue}if(a===null)throw new r(i,"语法树子节点行前没有根节点（先写 #syntanode [...]）");const f=d.slice(11),z=f.indexOf(" ");if(z<=0)throw new r(i,"语法树子节点行缺少路径或 [属性]（形如 #syntanode.0 [c]）");const p=f.slice(0,z);if(!/^(0|[1-9]\d*)(\.(0|[1-9]\d*))*$/.test(p))throw new r(i,`语法树路径不合法：${p}（从 0 开始的数字路径，如 #syntanode.0 / #syntanode.0.1）`);const A=p.split(".").map(Number);if(A.length>H)throw new r(i,`语法树超过 ${H} 层`);const k=A.slice(0,-1).join("."),S=y.get(k);if(S===void 0)throw new r(i,`语法树路径 ${p} 的父节点不存在`);const x=S.subNodes.length;if(A[A.length-1]!==x)throw new r(i,`语法树路径 ${p} 的同级编号应为 ${x}（从 0 连续编号）`);const v=I(f.slice(z+1),i);S.subNodes.push(v),y.set(p,v);continue}throw new r(i,"未知的行：每块必须以 #text / #nortu / #syntanode 开头")}const m=s.map(c=>c.type==="syntanode"?{type:"syntanode",data:{node:Hn(c.data.node)}}:c.type==="text"?{type:"text",data:{segments:Rn(c.data.segments)}}:c);return{ok:!0,blocks:m.length===0?[{type:"text",data:{segments:[N("")]}}]:m}}catch(t){if(t instanceof r)return{ok:!1,error:`第 ${t.line} 行：${t.message}`};throw t}},Vn=Object.assign({"../../assets/grammar/o' ons.nobject":rn,"../../assets/grammar/ud、xu从句.nobject":vn,"../../assets/grammar/uv.nobject":ln,"../../assets/grammar/xuz“从句”.nobject":un,"../../assets/grammar/“动词时态”.nobject":gn,"../../assets/grammar/“时间状语从句”.nobject":hn,"../../assets/grammar/主宾 主被动.nobject":mn,"../../assets/grammar/人称 这 那.nobject":_n,"../../assets/grammar/使动.nobject":fn,"../../assets/grammar/其他“状语从句”.nobject":pn,"../../assets/grammar/副块及相关内容.nobject":wn,"../../assets/grammar/单复数.nobject":bn,"../../assets/grammar/否定.nobject":jn,"../../assets/grammar/数字.nobject":Nn,"../../assets/grammar/更 最 倍.nobject":zn,"../../assets/grammar/来 去 对.nobject":An,"../../assets/grammar/疑问句.nobject":Sn,"../../assets/grammar/的.nobject":kn,"../../assets/grammar/能 可能.nobject":Tn,"../../assets/grammar/语块.nobject":En,"../../assets/grammar/语块组合一般规则.nobject":Pn,"../../assets/grammar/语块转换一般规则.nobject":Gn,"../../assets/grammar/连接词 关联词.nobject":Mn}),K=[{title:"基础概念",topics:["语块","语块组合一般规则","语块转换一般规则"]},{title:"句子骨架",topics:["人称 这 那","单复数","主宾 主被动","的","uv","o' ons"]},{title:"谓语与句式",topics:["“动词时态”","使动","能 可能","否定","疑问句"]},{title:"修饰与扩展",topics:["副块及相关内容","更 最 倍","数字","来 去 对"]},{title:"从句",topics:["连接词 关联词","ud、xu从句","xuz“从句”","“时间状语从句”","其他“状语从句”"]}],Kn="其他",Un=/\.nobject$/i,Yn=n=>n.slice(n.lastIndexOf("/")+1).replace(Un,"").trim(),G=new Map;K.forEach((n,e)=>{n.topics.forEach((t,o)=>{G.set(t,{group:e,index:o})})});const qn=Object.entries(Vn).flatMap(([n,e])=>{const t=Dn(e);return t.ok?[{key:n,title:Yn(n),blocks:t.blocks}]:(console.error(`[grammar] ${n} 解析失败：${t.error}`),[])}),T=K.map(n=>({title:n.title,docs:[]})),P=[];for(const n of qn){const e=G.get(n.title);e?T[e.group].docs.push(n):P.push(n)}for(const n of T)n.docs.sort((e,t)=>{var o,s;return(((o=G.get(e.title))==null?void 0:o.index)??0)-(((s=G.get(t.title))==null?void 0:s.index)??0)});P.length>0&&(P.sort((n,e)=>n.title.localeCompare(e.title,"zh-Hans-CN")),T.push({title:Kn,docs:P}));const et=T.flatMap(n=>n.docs),Jn=new Map(T.flatMap(n=>n.docs.map(e=>[e.key,n.title]))),ot=n=>n===void 0?"":Jn.get(n)??"";export{tt as G,ot as a,T as b,et as g};
+#syntanode.2 [v] ◣1777◥`,Cn=new Set(["n","v","o","u","x","z","c"]),H=32;class r extends Error{constructor(t,e){super(e),this.line=t,this.name="GrammarFileError"}}const On=n=>typeof n=="number"?Number.isInteger(n):typeof n=="string",N=n=>({type:"plaintext",data:{value:n}}),Rn=n=>({type:"nortu",data:{tokens:n}}),L=n=>{const t=[];for(const e of n){if(e.type==="nortu"){t.push(e);continue}if(e.data.value==="")continue;const o=t[t.length-1];if((o==null?void 0:o.type)==="plaintext"){t[t.length-1]=N(o.data.value+e.data.value);continue}t.push(e)}return t},Fn=n=>{const t=L(n);return t.length===0?[N("")]:t},Wn=n=>n!==void 0&&n.trim()!==""?n:void 0,C=(n,t)=>{const e=Wn(t.meaning);return{...n===void 0?{}:{nodeType:n},...e===void 0?{}:{meaning:e},...t.isCore===!0?{isCore:!0}:{},...t.textSegments===void 0?{}:{textSegments:t.textSegments},subNodes:t.subNodes}},Xn=n=>n.isCore===!0?C(n.nodeType,{meaning:n.meaning,textSegments:n.textSegments,subNodes:n.subNodes}):n,Hn=n=>{if(n.length<2)return n.map(Xn);let t=!1;return n.map(e=>e.isCore!==!0?e:t?C(e.nodeType,{meaning:e.meaning,textSegments:e.textSegments,subNodes:e.subNodes}):(t=!0,e))},B=(n,t)=>{const e=Hn(n.subNodes.map(a=>B(a,!1))),o=n.textSegments;let s;if(o!==void 0&&o.length>0){const a=L(o);s=a.length===0?[N("")]:a}return C(n.nodeType,{meaning:n.meaning,isCore:t?void 0:n.isCore,textSegments:s===void 0&&e.length===0?[N("")]:s,subNodes:e})},In=n=>B(n,!0),D=(n,t)=>{let e;try{e=JSON.parse(`[${n}]`)}catch{throw new r(t,"◣…◥ 里的 tokens 不是合法的 JSON 数组元素写法")}if(!Array.isArray(e)||!e.every(On))throw new r(t,"◣…◥ 里的 tokens 只允许整数或字符串");return e},Ln=(n,t,e)=>{let o=!1,s=!1;for(let a=t;a<n.length;a+=1){const y=n[a];if(o){s?s=!1:y==="\\"?s=!0:y==='"'&&(o=!1);continue}if(y==='"'){o=!0;continue}if(y==="◥")return a;if(y==="◣")throw new r(e,"多余的 ◣：语块标记不能嵌套")}throw new r(e,"◣ 没有配对的 ◥")},V=(n,t)=>{const e=[];let o="",s=0;const a=()=>{o!==""&&(e.push(N(o)),o="")};for(;s<n.length;){const y=n[s];if(y==="◥")throw new r(t,"多余的 ◥：没有对应的 ◣");if(y!=="◣"){o+=y,s+=1;continue}a();const m=Ln(n,s+1,t),c=D(n.slice(s+1,m),t);e.push(Rn(c)),s=m+1}return a(),e},Bn=(n,t,e)=>{let o="",s=t;for(;s<n.length;){const a=n[s];if(a==="\\"){const y=n[s+1];if(y!=="\\"&&y!=="["&&y!=="]")throw new r(e,"释义里的反斜杠只能写成 \\\\、\\[ 或 \\]");o+=y,s+=2;continue}if(a==="[")throw new r(e,"释义里的 [ 要写成 \\[");if(a==="]")return{value:o,next:s+1};o+=a,s+=1}throw new r(e,"释义缺少结尾的 ]")},I=(n,t)=>{if(!n.startsWith("["))throw new r(t,"语法树节点必须以 [属性] 开头（没有类型就写 []）");const e=n.indexOf("]",1);if(e===-1)throw new r(t,"属性方括号缺少结尾的 ]");const o=n.slice(1,e);let s,a=!1;if(o!=="")if(o==="*")a=!0;else{const d=o.endsWith("*"),i=d?o.slice(0,-1):o;if(!Cn.has(i))throw new r(t,`未知的语法树节点类型：${i}（可用 n/v/o/u/x/z/c）`);s=i,a=d}let y=e+1,m;if(n[y]==="["){const d=Bn(n,y+1,t);m=d.value,y=d.next}let c;if(y<n.length){if(n[y]!==" ")throw new r(t,"属性 / 释义方括号后面要么结束，要么空一格再写节点自身文本");const d=V(n.slice(y+1),t);c=d.length===0?[N("")]:d}return{...s===void 0?{}:{nodeType:s},...m===void 0?{}:{meaning:m},...a?{isCore:!0}:{},...c===void 0?{}:{textSegments:c},subNodes:[]}},Dn=n=>n==="#syntanode"||n.startsWith("#syntanode ")||n.startsWith("#syntanode."),Vn=n=>{const t=n.startsWith("\uFEFF")?n.slice(1):n;try{const e=t.replace(/\r\n?/g,`
+`);if(e==="")return{ok:!0,blocks:[{type:"text",data:{segments:[N("")]}}]};const o=e.split(`
+`);o[o.length-1]===""&&o.pop();const s=[];let a=null,y=new Map;for(let c=0;c<o.length;c+=1){const d=o[c],i=c+1;if(d==="")throw new r(i,'空行不是合法块（空文本块写成 "#text "）');if(d==="#text"||d.startsWith("#text ")){a=null,y=new Map;const b=d==="#text"?"":d.slice(6),f=V(b,i);s.push({type:"text",data:{segments:f.length===0?[N("")]:f}});continue}if(d==="#nortu"||d.startsWith("#nortu ")){if(a=null,y=new Map,!d.startsWith("#nortu "))throw new r(i,"语块块缺少 ◣…◥（写成 #nortu ◣tokens◥）");const b=d.slice(7);if(!b.startsWith("◣")||!b.endsWith("◥"))throw new r(i,"语块块必须整行写成 #nortu ◣tokens◥");const f=D(b.slice(1,-1),i);s.push({type:"nortu",data:{tokens:f}});continue}if(Dn(d)){if(d==="#syntanode"||d.startsWith("#syntanode ")){if(!d.startsWith("#syntanode "))throw new r(i,"语法树根节点缺少 [属性]（没有类型就写 #syntanode []）");const g=I(d.slice(11),i);if(g.isCore===!0)throw new r(i,"语法树根节点不能标 *");a=g,y=new Map([["",g]]),s.push({type:"syntanode",data:{node:g}});continue}if(a===null)throw new r(i,"语法树子节点行前没有根节点（先写 #syntanode [...]）");const f=d.slice(11),z=f.indexOf(" ");if(z<=0)throw new r(i,"语法树子节点行缺少路径或 [属性]（形如 #syntanode.0 [c]）");const p=f.slice(0,z);if(!/^(0|[1-9]\d*)(\.(0|[1-9]\d*))*$/.test(p))throw new r(i,`语法树路径不合法：${p}（从 0 开始的数字路径，如 #syntanode.0 / #syntanode.0.1）`);const A=p.split(".").map(Number);if(A.length>H)throw new r(i,`语法树超过 ${H} 层`);const k=A.slice(0,-1).join("."),S=y.get(k);if(S===void 0)throw new r(i,`语法树路径 ${p} 的父节点不存在`);const x=S.subNodes.length;if(A[A.length-1]!==x)throw new r(i,`语法树路径 ${p} 的同级编号应为 ${x}（从 0 连续编号）`);const v=I(f.slice(z+1),i);S.subNodes.push(v),y.set(p,v);continue}throw new r(i,"未知的行：每块必须以 #text / #nortu / #syntanode 开头")}const m=s.map(c=>c.type==="syntanode"?{type:"syntanode",data:{node:In(c.data.node)}}:c.type==="text"?{type:"text",data:{segments:Fn(c.data.segments)}}:c);return{ok:!0,blocks:m.length===0?[{type:"text",data:{segments:[N("")]}}]:m}}catch(e){if(e instanceof r)return{ok:!1,error:`第 ${e.line} 行：${e.message}`};throw e}},Kn=Object.assign({"../../assets/grammar/o' ons.nobject":vn,"../../assets/grammar/ud、xu从句.nobject":ln,"../../assets/grammar/uv.nobject":un,"../../assets/grammar/xuz“从句”.nobject":gn,"../../assets/grammar/“动词时态”.nobject":hn,"../../assets/grammar/“时间状语从句”.nobject":mn,"../../assets/grammar/主宾 主被动.nobject":_n,"../../assets/grammar/人称 这 那.nobject":fn,"../../assets/grammar/使动.nobject":pn,"../../assets/grammar/其他“状语从句”.nobject":wn,"../../assets/grammar/副块及相关内容.nobject":bn,"../../assets/grammar/单复数.nobject":jn,"../../assets/grammar/否定.nobject":Nn,"../../assets/grammar/数字.nobject":zn,"../../assets/grammar/更 最 倍.nobject":An,"../../assets/grammar/来 去 对.nobject":Sn,"../../assets/grammar/疑问句.nobject":kn,"../../assets/grammar/的.nobject":En,"../../assets/grammar/能 可能.nobject":Tn,"../../assets/grammar/语块.nobject":Pn,"../../assets/grammar/语块组合一般规则.nobject":Gn,"../../assets/grammar/语块转换一般规则.nobject":Mn,"../../assets/grammar/连接词 关联词.nobject":$n}),K=[{title:"基础概念",topics:["语块","语块组合一般规则","语块转换一般规则"]},{title:"句子骨架",topics:["人称 这 那","单复数","主宾 主被动","的","uv","o' ons"]},{title:"谓语与句式",topics:["“动词时态”","使动","能 可能","否定","疑问句"]},{title:"修饰与扩展",topics:["副块及相关内容","更 最 倍","数字","来 去 对"]},{title:"从句",topics:["连接词 关联词","ud、xu从句","xuz“从句”","“时间状语从句”","其他“状语从句”"]}],Un="其他",Yn=/\.nobject$/i,qn=n=>n.slice(n.lastIndexOf("/")+1).replace(Yn,"").trim(),G=new Map;K.forEach((n,t)=>{n.topics.forEach((e,o)=>{G.set(e,{group:t,index:o})})});const Jn=Object.entries(Kn).flatMap(([n,t])=>{const e=Vn(t);return e.ok?[{key:n,id:0,title:qn(n),blocks:e.blocks}]:(console.error(`[grammar] ${n} 解析失败：${e.error}`),[])}),E=K.map(n=>({title:n.title,docs:[]})),P=[];for(const n of Jn){const t=G.get(n.title);t?E[t.group].docs.push(n):P.push(n)}for(const n of E)n.docs.sort((t,e)=>{var o,s;return(((o=G.get(t.title))==null?void 0:o.index)??0)-(((s=G.get(e.title))==null?void 0:s.index)??0)});P.length>0&&(P.sort((n,t)=>n.title.localeCompare(t.title,"zh-Hans-CN")),E.push({title:Un,docs:P}));const U=E.flatMap(n=>n.docs);U.forEach((n,t)=>{n.id=t+1});const ot=n=>{if(!(!n||!/^\d+$/.test(n)))return U.find(t=>t.id===Number(n))},Zn=new Map(E.flatMap(n=>n.docs.map(t=>[t.key,n.title]))),st=n=>n===void 0?"":Zn.get(n)??"";export{et as G,ot as a,st as b,E as c,U as g};
